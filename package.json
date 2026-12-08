@@ -71,7 +71,7 @@
     "web-tree-sitter": "^0.27.1"
   },
   "peerDependencies": {
-    "@pal-lang/cli": "0.1.1"
+    "@pal-lang/cli": "~0.1.1"
   },
   "peerDependenciesMeta": {
     "@pal-lang/cli": {
