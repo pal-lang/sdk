@@ -1,0 +1,85 @@
+{
+  "name": "@pal-lang/sdk",
+  "version": "0.1.0",
+  "description": "The PAL SDK: every public contract a PAL plugin implements (languages, frameworks, analyzers, template engines and hubs), with a guide per kind and a test kit for language, framework and template-engine plugins.",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pal",
+    "pal-lang"
+  ],
+  "homepage": "https://getpal.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pal-lang/sdk.git"
+  },
+  "bugs": "https://github.com/pal-lang/sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./lang": {
+      "types": "./dist/src/lang.d.ts",
+      "default": "./dist/src/lang.js"
+    },
+    "./framework": {
+      "types": "./dist/src/framework.d.ts",
+      "default": "./dist/src/framework.js"
+    },
+    "./analyzer": {
+      "types": "./dist/src/analyzer.d.ts",
+      "default": "./dist/src/analyzer.js"
+    },
+    "./tpl-engine": {
+      "types": "./dist/src/tpl-engine.d.ts",
+      "default": "./dist/src/tpl-engine.js"
+    },
+    "./hub": {
+      "types": "./dist/src/hub.d.ts",
+      "default": "./dist/src/hub.js"
+    },
+    "./html": {
+      "types": "./dist/src/html.d.ts",
+      "default": "./dist/src/html.js"
+    },
+    "./testing": {
+      "types": "./testing.d.ts",
+      "default": "./testing.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist/src",
+    "conformance",
+    "guides",
+    "testing.js",
+    "testing.d.ts",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "web-tree-sitter": "^0.27.1"
+  },
+  "peerDependencies": {
+    "@pal-lang/cli": "0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@pal-lang/cli": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "typescript": "^7.0.2"
+  }
+}

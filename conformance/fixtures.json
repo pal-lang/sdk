@@ -1,0 +1,1655 @@
+[
+  {
+    "id": "symbols/functions",
+    "about": "Module-level functions: parameters with written types and defaults, async, and visibility.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "total",
+          "kind": "function",
+          "parent": null,
+          "params": [
+            "items",
+            "discount"
+          ],
+          "types": {
+            "items": true
+          },
+          "async": false
+        },
+        {
+          "id": "total",
+          "defaults": {
+            "discount": "0"
+          },
+          "needs": "parameterDefaults"
+        },
+        {
+          "id": "total",
+          "public": true,
+          "needs": "visibilityMarks"
+        },
+        {
+          "id": "fetch",
+          "kind": "function",
+          "params": [
+            "url"
+          ],
+          "async": true
+        },
+        {
+          "id": "fetch",
+          "public": true,
+          "needs": "visibilityMarks"
+        },
+        {
+          "id": "spread",
+          "kind": "function",
+          "params": [
+            "first",
+            "rest"
+          ],
+          "variadic": {
+            "rest": "rest"
+          }
+        },
+        {
+          "id": "_hidden",
+          "kind": "function"
+        },
+        {
+          "id": "_hidden",
+          "public": false,
+          "needs": "visibilityMarks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/classes",
+    "about": "A class with a base, a field with its value, methods without the receiver, and a private method.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "Cart",
+          "kind": "class",
+          "parent": null,
+          "bases": [
+            "Base"
+          ],
+          "public": true
+        },
+        {
+          "id": "Cart.count",
+          "kind": "field",
+          "parent": "Cart"
+        },
+        {
+          "id": "Cart.count",
+          "value": "0",
+          "needs": "fieldValues"
+        },
+        {
+          "id": "Cart.total",
+          "kind": "method",
+          "parent": "Cart",
+          "params": [
+            "items"
+          ]
+        },
+        {
+          "id": "Cart.total",
+          "public": true,
+          "needs": "visibilityMarks"
+        },
+        {
+          "id": "Cart._reset",
+          "kind": "method"
+        },
+        {
+          "id": "Cart._reset",
+          "public": false,
+          "needs": "visibilityMarks"
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/nested",
+    "about": "A function nested in a function is reported with its enclosing symbol.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "register",
+          "kind": "function",
+          "parent": null
+        },
+        {
+          "id": "register.validate",
+          "kind": "function",
+          "parent": "register",
+          "params": [
+            "email"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/owners",
+    "about": "A routine declared outside the type that owns it names its owner (@owner): it is a method of that type, its id under the type's, and a marker above it is in the type.",
+    "requires": "owners",
+    "expect": {
+      "symbols": [
+        {
+          "id": "Cart",
+          "parent": null
+        },
+        {
+          "id": "Cart.total",
+          "kind": "method",
+          "parent": "Cart",
+          "params": [
+            "items"
+          ]
+        }
+      ],
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "in": "Cart",
+          "includes": [
+            "total("
+          ],
+          "excludes": [
+            "reset("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/returns",
+    "about": "Written return types, the type inside an async function's wrapper, and whether a function returns a value; a nested function's or callback's return is its own.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "total",
+          "kind": "function",
+          "returns": "Money",
+          "returnsValue": true
+        },
+        {
+          "id": "log",
+          "kind": "function",
+          "returns": null,
+          "returnsValue": false
+        },
+        {
+          "id": "fetch",
+          "kind": "function",
+          "async": true,
+          "awaited": "Page",
+          "returnsValue": true
+        },
+        {
+          "id": "stop",
+          "kind": "function",
+          "returnsValue": false
+        },
+        {
+          "id": "each",
+          "kind": "function",
+          "returnsValue": false
+        },
+        {
+          "id": "double",
+          "kind": "function",
+          "returnsValue": true
+        },
+        {
+          "id": "Cart.total",
+          "kind": "method",
+          "returns": "Money",
+          "returnsValue": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/returned-routines",
+    "about": "A routine that returns, by its name, a routine it defines (a guard factory) says which; one that returns a call of its inner routine, or nothing of the kind, says none.",
+    "requires": "routines",
+    "expect": {
+      "symbols": [
+        {
+          "id": "require_role",
+          "returnsRoutine": "require_role.check"
+        },
+        {
+          "id": "make_value",
+          "returnsRoutine": null
+        },
+        {
+          "id": "plain",
+          "returnsRoutine": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/variables",
+    "about": "Module-level names with their values.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "LIMIT",
+          "kind": "variable",
+          "parent": null,
+          "value": "10",
+          "public": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "imports",
+    "about": "Imported names with their origin and alias, and a whole module bound to a name.",
+    "expect": {
+      "imports": [
+        {
+          "local": "check",
+          "name": "verify",
+          "module": "emails",
+          "needs": "namedImports"
+        },
+        {
+          "local": "json",
+          "name": null,
+          "module": "json"
+        }
+      ]
+    }
+  },
+  {
+    "id": "imports/candidates",
+    "about": "An import that names a module of the source binds that module's file: by importCandidates and moduleFiles, a name imported from a package being a module of its own (importedModule), a folder in a language whose scope is a folder.",
+    "files": [
+      "imports/lib/candidates"
+    ],
+    "expect": {
+      "binds": [
+        {
+          "local": "candidates",
+          "file": "imports/lib/candidates"
+        }
+      ]
+    }
+  },
+  {
+    "id": "modules/directory-scope",
+    "about": "In a language whose scope is a folder (moduleScope directory), a module-level name of another file of the folder is seen without an import, and a method declared beside its type's file (@owner) is that type's member.",
+    "requires": "directoryScope",
+    "files": [
+      "modules/directory-scope-helpers"
+    ],
+    "expect": {
+      "symbols": [
+        {
+          "id": "Box.grow",
+          "kind": "method",
+          "parent": "Box"
+        }
+      ],
+      "resolves": [
+        {
+          "in": "run",
+          "text": "helper",
+          "to": {
+            "file": "modules/directory-scope-helpers",
+            "id": "helper"
+          }
+        },
+        {
+          "in": "Box.grow",
+          "text": "size",
+          "to": {
+            "file": "modules/directory-scope-helpers",
+            "id": "Box.size"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "references",
+    "about": "Calls with their arguments and attribute references, each with its enclosing function; the receiver of a method call is written as in code; a call nested in another completes first.",
+    "expect": {
+      "references": [
+        {
+          "in": "checkout",
+          "text": "cart.total",
+          "call": true,
+          "args": []
+        },
+        {
+          "in": "checkout",
+          "text": "charge",
+          "call": true,
+          "args": [
+            "amount",
+            "cart"
+          ]
+        },
+        {
+          "in": "checkout",
+          "text": "receipt",
+          "call": true,
+          "args": [
+            "cart"
+          ]
+        },
+        {
+          "in": "checkout",
+          "text": "send",
+          "call": true,
+          "args": [
+            "receipt(cart)"
+          ]
+        },
+        {
+          "in": "checkout",
+          "text": "cart.owner",
+          "call": false
+        },
+        {
+          "in": "Shop.pay",
+          "text": "charge",
+          "call": true
+        },
+        {
+          "in": null,
+          "text": "setup",
+          "call": true
+        }
+      ],
+      "completes": [
+        {
+          "in": "checkout",
+          "texts": [
+            "cart.total",
+            "charge",
+            "receipt",
+            "send",
+            "cart.owner"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/results",
+    "about": "A call made on the result of another call reports both calls: the inner call as its own reference to the called symbol, and the outer as a member call on a receiver built in place, marked as such.",
+    "expect": {
+      "symbols": [
+        {
+          "id": "make",
+          "returns": "Runner"
+        }
+      ],
+      "references": [
+        {
+          "in": "prepare",
+          "text": "make",
+          "call": true,
+          "args": [
+            "config"
+          ],
+          "result": false
+        },
+        {
+          "in": "prepare",
+          "text": "make.run",
+          "call": true,
+          "result": true
+        },
+        {
+          "in": "prepare",
+          "text": "stamp",
+          "call": true,
+          "result": false
+        },
+        {
+          "in": "prepare",
+          "text": "stamp.iso",
+          "call": true,
+          "result": true
+        },
+        {
+          "in": "prepare",
+          "text": "wrap",
+          "call": true,
+          "result": false
+        }
+      ],
+      "completes": [
+        {
+          "in": "prepare",
+          "texts": [
+            "make",
+            "make.run",
+            "stamp",
+            "stamp.iso",
+            "wrap"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "symbols/constructors",
+    "about": "A class's constructor is one of its methods whose name the adapter's constructors list names; a class that defines none has none.",
+    "requires": "constructors",
+    "expect": {
+      "constructors": [
+        {
+          "class": "Account",
+          "defines": true
+        },
+        {
+          "class": "Plain",
+          "defines": false
+        }
+      ],
+      "references": [
+        {
+          "in": "open_account",
+          "text": "Account",
+          "call": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/types",
+    "about": "Names in type annotations: a parameter, a return type, a field, and a name inside a generic.",
+    "requires": "types",
+    "expect": {
+      "types": [
+        {
+          "in": "publish",
+          "text": "Event"
+        },
+        {
+          "in": "publish",
+          "text": "Receipt"
+        },
+        {
+          "in": "publish",
+          "text": "Channel"
+        },
+        {
+          "in": "Outbox",
+          "text": "Status"
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/receivers",
+    "about": "What the code writes a receiver holds: the types a parameter's written type names (an optional one unwrapped, a union's each, one that may hold anything none, the language's own container itself); a local bound to a literal of the language's own type and one bound to a call or construction of a class; an attribute of the receiver bound in a method.",
+    "requires": "typeNames",
+    "expect": {
+      "symbols": [
+        {
+          "id": "plain",
+          "typeNames": {
+            "user": [
+              "User"
+            ]
+          }
+        },
+        {
+          "id": "optional",
+          "typeNames": {
+            "user": [
+              "User"
+            ]
+          }
+        },
+        {
+          "id": "either",
+          "typeNames": {
+            "user": [
+              "User",
+              "Admin"
+            ]
+          },
+          "needs": "unionTypes"
+        },
+        {
+          "id": "anything",
+          "typeNames": {
+            "value": null
+          }
+        },
+        {
+          "id": "mapping",
+          "typeNames": {
+            "value": "builtin"
+          }
+        }
+      ],
+      "locals": [
+        {
+          "in": "build",
+          "name": "cache",
+          "kind": [
+            "literal"
+          ],
+          "builtin": true
+        },
+        {
+          "in": "build",
+          "name": "user",
+          "type": "User",
+          "kind": [
+            "call",
+            "class"
+          ]
+        },
+        {
+          "owner": "Service",
+          "name": "client",
+          "member": true,
+          "type": "User",
+          "kind": [
+            "call",
+            "class"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/receivers-by-capture",
+    "about": "A method names its receiver (@param.receiver), no parameter of it: a call and an attribute through that name are its own type's, as through a word of receivers.",
+    "requires": "receivers",
+    "expect": {
+      "symbols": [
+        {
+          "id": "Service.connect",
+          "kind": "method",
+          "parent": "Service",
+          "receiver": "s",
+          "params": [
+            "url"
+          ]
+        }
+      ],
+      "references": [
+        {
+          "in": "Service.connect",
+          "text": "close",
+          "call": true
+        }
+      ],
+      "locals": [
+        {
+          "owner": "Service",
+          "name": "client",
+          "member": true
+        }
+      ],
+      "resolves": [
+        {
+          "in": "Service.connect",
+          "text": "close",
+          "to": {
+            "id": "Service.close"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/annotations",
+    "about": "A local written with a type is reported with that type as written, for typeNames to read.",
+    "requires": "annotations",
+    "expect": {
+      "locals": [
+        {
+          "in": "build",
+          "name": "admin",
+          "type": "Admin",
+          "kind": [
+            "annotation"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/awaited",
+    "about": "A local bound to the awaited result of a call is reported with the callee as written, for its written return type to say what it holds.",
+    "requires": "awaited",
+    "expect": {
+      "locals": [
+        {
+          "in": "build",
+          "name": "user",
+          "type": "load",
+          "kind": [
+            "awaited"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/branches",
+    "about": "An either-or binding (a conditional value, an or-else value) reports each branch, marked as a branch: a construction of a class by its class, a value PAL cannot type as such; a plain binding PAL cannot type is reported too, unmarked.",
+    "requires": "branches",
+    "expect": {
+      "locals": [
+        {
+          "in": "pick",
+          "name": "manager",
+          "kind": [
+            "call",
+            "class"
+          ],
+          "type": "Manager",
+          "branch": true
+        },
+        {
+          "in": "pick",
+          "name": "manager",
+          "kind": [
+            "value"
+          ],
+          "branch": true
+        },
+        {
+          "in": "pick",
+          "name": "fallback",
+          "kind": [
+            "call",
+            "class"
+          ],
+          "type": "Manager",
+          "branch": true
+        },
+        {
+          "in": "pick",
+          "name": "fallback",
+          "kind": [
+            "value"
+          ],
+          "branch": true
+        },
+        {
+          "in": "pick",
+          "name": "plain",
+          "kind": [
+            "value"
+          ],
+          "branch": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/signatures",
+    "about": "A call in a parameter's default sits in the routine's signature, not its body: it is marked as such, and a call in the body is not.",
+    "requires": "signatures",
+    "expect": {
+      "references": [
+        {
+          "in": "handler",
+          "text": "fallback",
+          "call": true,
+          "signature": true
+        },
+        {
+          "in": "handler",
+          "text": "run",
+          "call": true,
+          "signature": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/dynamic",
+    "about": "A name reached through a string, and a definition a decorator registers.",
+    "requires": "dynamic",
+    "expect": {
+      "dynamic": {
+        "names": [
+          "handle_refund"
+        ],
+        "targets": [
+          "on_refund"
+        ]
+      }
+    }
+  },
+  {
+    "id": "references/mains",
+    "about": "Program mains: the block the runtime runs when the file is the program, one calling a function and one calling none.",
+    "needs": [
+      "severalMains"
+    ],
+    "requires": "mains",
+    "expect": {
+      "mains": {
+        "count": 2,
+        "handlers": [
+          "main"
+        ]
+      }
+    }
+  },
+  {
+    "id": "spans/statement",
+    "about": "Rule C: a marker governs the next simple statement, skipping blank lines and comments.",
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "in": "checkout",
+          "from": "charge(",
+          "includes": [
+            "charge("
+          ],
+          "excludes": [
+            "refund(",
+            "audit("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/compound",
+    "about": "Rule C: a marker above a compound statement governs all of its clauses.",
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "from": "if",
+          "includes": [
+            "charge(",
+            "refund("
+          ],
+          "excludes": [
+            "audit("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/clause",
+    "about": "Rule C: a marker directly above a clause governs that clause only.",
+    "needs": [
+      "clauseOnOwnLine"
+    ],
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "from": "else",
+          "includes": [
+            "refund("
+          ],
+          "excludes": [
+            "charge(",
+            "audit("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/declaration",
+    "about": "Rule C: a marker above a declaration governs all of it, decorators included.",
+    "needs": [
+      "decorators"
+    ],
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "in": "Cart",
+          "from": "@cached",
+          "includes": [
+            "total(",
+            "charge("
+          ],
+          "excludes": [
+            "reset("
+          ]
+        }
+      ],
+      "symbols": [
+        {
+          "id": "Cart.total",
+          "kind": "method",
+          "from": "@cached"
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/explicit",
+    "about": "Rule A: the lines strictly between an opening and a closing marker of the same name.",
+    "expect": {
+      "markers": [
+        {
+          "id": "anchor:prepare:1",
+          "rule": "explicit",
+          "in": "checkout",
+          "includes": [
+            "load(",
+            "check("
+          ],
+          "excludes": [
+            "charge(",
+            "pal-anchor"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/module",
+    "about": "Rule B: a marker before the first import or statement governs the whole file.",
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:money:1",
+          "rule": "module",
+          "in": null,
+          "includes": [
+            "import",
+            "charge("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spans/parts",
+    "about": "Rule D: anchor markers with the same name in one function are parts, each with its own span; stacked markers govern the same unit.",
+    "expect": {
+      "markers": [
+        {
+          "id": "anchor:persist:1",
+          "rule": "next",
+          "in": "checkout",
+          "from": "save(",
+          "excludes": [
+            "audit("
+          ]
+        },
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "in": "checkout",
+          "from": "save(",
+          "excludes": [
+            "audit("
+          ]
+        },
+        {
+          "id": "anchor:persist:2",
+          "rule": "next",
+          "in": "checkout",
+          "from": "audit(",
+          "excludes": [
+            "save("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "markers/intent",
+    "about": "Intent markers with their :prove count, owner, target and text; continuation lines join into the text, and a marker below is never one.",
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:module_rule:1",
+          "rule": "module",
+          "prove": true,
+          "count": {
+            "min": 2,
+            "max": 4
+          },
+          "owner": "module",
+          "target": null,
+          "text": "a rule for the whole file, continued on a second line"
+        },
+        {
+          "id": "intent:money:1",
+          "rule": "next",
+          "in": "checkout",
+          "from": "charge(",
+          "prove": true,
+          "count": null,
+          "owner": "Cart.total",
+          "target": "charge",
+          "text": "a charge happens once; never twice for one cart"
+        },
+        {
+          "id": "intent:plain:1",
+          "rule": "next",
+          "from": "refund(",
+          "prove": false,
+          "owner": null,
+          "target": null,
+          "text": null
+        },
+        {
+          "id": "intent:stacked:1",
+          "rule": "next",
+          "from": "audit(",
+          "text": "the first text"
+        },
+        {
+          "id": "anchor:audit:1",
+          "rule": "next",
+          "from": "audit("
+        },
+        {
+          "id": "intent:spanned:1",
+          "rule": "explicit",
+          "text": "the region's text continued",
+          "includes": [
+            "load(",
+            "check("
+          ],
+          "excludes": [
+            "continued",
+            "done("
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "markers/slots",
+    "optional": true,
+    "about": "Slots on intent markers and notes: `{categories: a, b}` and `{entities: X, Y}` after the owner and target, in either order, before the text that continues below; a malformed slot is E603 on a marker and E605 on a note, which is still read; the older `{category:x}` reads as `{categories: x}` with W602.",
+    "expect": {
+      "markers": [
+        {
+          "id": "intent:one_slot:1",
+          "rule": "next",
+          "from": "first(",
+          "owner": null,
+          "target": null,
+          "categories": [
+            "tax"
+          ],
+          "entities": null,
+          "text": "a rule in one category, continued below"
+        },
+        {
+          "id": "intent:both_slots:1",
+          "rule": "next",
+          "from": "second(",
+          "prove": true,
+          "owner": "module",
+          "categories": [
+            "tax",
+            "accounting"
+          ],
+          "entities": [
+            "Invoice"
+          ],
+          "text": "a rule with both slots"
+        },
+        {
+          "id": "intent:other_order:1",
+          "rule": "next",
+          "from": "third(",
+          "target": "amount",
+          "categories": [
+            "tax"
+          ],
+          "entities": [
+            "Invoice",
+            "TaxRate"
+          ],
+          "text": "entities written first"
+        },
+        {
+          "id": "intent:no_slot:1",
+          "rule": "next",
+          "from": "fourth(",
+          "categories": null,
+          "entities": null,
+          "text": "{ not a slot"
+        }
+      ],
+      "notes": [
+        {
+          "near": "[rounding]",
+          "tags": [
+            "rounding"
+          ],
+          "categories": [
+            "tax"
+          ],
+          "entities": [
+            "Invoice"
+          ],
+          "text": "Rounding is per line, continued below."
+        },
+        {
+          "near": "{category:security}",
+          "tags": [
+            "doubt"
+          ],
+          "categories": [
+            "security"
+          ],
+          "entities": null,
+          "text": "The older form."
+        },
+        {
+          "near": "{categories: Tax}",
+          "tags": [
+            "doubt"
+          ],
+          "text": "A slot with a bad name."
+        }
+      ],
+      "problems": [
+        {
+          "code": "E603",
+          "near": "pal-intent: bad_slot"
+        },
+        {
+          "code": "E605",
+          "near": "{categories: Tax}"
+        },
+        {
+          "code": "W602",
+          "near": "{category:security}"
+        }
+      ],
+      "markerCount": {
+        "intent:bad_slot": 0
+      }
+    }
+  },
+  {
+    "id": "markers/params",
+    "about": "An anchor lists the parameters of its function that its span names: not an attribute or a keyword of the same name.",
+    "expect": {
+      "markers": [
+        {
+          "id": "anchor:create_user:1",
+          "in": "register",
+          "params": [
+            "email",
+            "password"
+          ]
+        },
+        {
+          "id": "anchor:notify:1",
+          "in": "register",
+          "params": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "markers/hashes",
+    "about": "A marker inside a span counts by its kind and name: rewording its text, count, owner or target changes no hash; renaming, moving or removing it does.",
+    "expect": {
+      "hashes": {
+        "equal": [
+          [
+            "intent:outer_first:1",
+            "intent:outer_second:1"
+          ]
+        ],
+        "differ": [
+          [
+            "intent:outer_first:1",
+            "intent:outer_renamed:1"
+          ],
+          [
+            "intent:outer_first:1",
+            "intent:outer_moved:1"
+          ],
+          [
+            "intent:outer_first:1",
+            "intent:outer_removed:1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "spans/problems",
+    "about": "E601, E602, E603 and E604; a marker in a trailing comment after code is not a marker.",
+    "expect": {
+      "problems": [
+        {
+          "code": "E601",
+          "near": "/pal-intent: orphan"
+        },
+        {
+          "code": "E602",
+          "near": "pal-anchor: shared"
+        },
+        {
+          "code": "E603",
+          "near": "pal-intent: Not A Slug"
+        },
+        {
+          "code": "E604",
+          "near": "pal-intent: dangling"
+        }
+      ],
+      "markerCount": {
+        "intent:trailing": 0
+      }
+    }
+  },
+  {
+    "id": "tests/units",
+    "test": true,
+    "about": "Test units and groups; a proof tag attaches to the next unit or group.",
+    "expect": {
+      "tests": [
+        {
+          "title": "charges once",
+          "groups": [
+            "checkout"
+          ]
+        },
+        {
+          "title": "refunds twice",
+          "groups": []
+        }
+      ],
+      "groups": [
+        {
+          "title": "checkout"
+        }
+      ],
+      "markers": [
+        {
+          "id": "proof:1",
+          "test": "checkout",
+          "cases": [
+            "money/grouped"
+          ]
+        },
+        {
+          "id": "proof:2",
+          "test": "refunds twice",
+          "cases": [
+            "money/refund",
+            "money/twice"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "tests/tags",
+    "test": true,
+    "about": "A proof tag with a written case's text, continued below it, or a list of cases without text.",
+    "expect": {
+      "markers": [
+        {
+          "id": "proof:1",
+          "test": "charges once",
+          "cases": [
+            "money/once"
+          ],
+          "text": "a charge happens once; never twice"
+        },
+        {
+          "id": "proof:2",
+          "test": "refunds twice",
+          "cases": [
+            "money/refund",
+            "money/twice"
+          ],
+          "text": null
+        },
+        {
+          "id": "proof:3",
+          "test": "plain",
+          "cases": [
+            "money/plain"
+          ],
+          "text": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "hashes",
+    "about": "Span hashes ignore trailing whitespace, blank lines and comments, but not logic or markers.",
+    "expect": {
+      "hashes": {
+        "equal": [
+          [
+            "intent:first:1",
+            "intent:second:1"
+          ]
+        ],
+        "differ": [
+          [
+            "intent:first:1",
+            "intent:third:1"
+          ],
+          [
+            "intent:first:1",
+            "intent:marked:1"
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "id": "references/texts",
+    "about": "A name bound once to a literal, in a routine or at module level, reports the literal as written (a string, a formatted string with a value in it, a number); a name bound twice, grown by an augmented assignment, or that is a parameter reports none.",
+    "requires": "texts",
+    "expect": {
+      "texts": [
+        {
+          "in": null,
+          "name": "ADMIN",
+          "value": "admin"
+        },
+        {
+          "in": null,
+          "name": "LIMIT",
+          "value": "10"
+        },
+        {
+          "in": null,
+          "name": "TWICE",
+          "absent": true,
+          "needs": "moduleStatements"
+        },
+        {
+          "in": "build",
+          "name": "target",
+          "starts": "/login?"
+        },
+        {
+          "in": "build",
+          "name": "plain",
+          "value": "/home"
+        },
+        {
+          "in": "build",
+          "name": "again",
+          "absent": true
+        },
+        {
+          "in": "build",
+          "name": "grown",
+          "absent": true
+        },
+        {
+          "in": "build",
+          "name": "query",
+          "absent": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/conditions",
+    "about": "A condition is reported as written with the code it encloses: a call in an if's body has its condition, one in the else branch has it as the other branch, one in a loop's body has the loop's condition, and a call after them has none. For a plugin that states operators, a condition's shape is its operators as neutral tokens in the order written, and a value a routine returns is a returned condition of the shape its operators give (none for a plain value).",
+    "requires": "conditions",
+    "expect": {
+      "conditions": [
+        {
+          "in": "route",
+          "site": "issue",
+          "count": 1,
+          "includes": [
+            "grant"
+          ],
+          "shape": [
+            "eq"
+          ]
+        },
+        {
+          "in": "route",
+          "site": "succeed",
+          "other": true,
+          "includes": [
+            "grant"
+          ]
+        },
+        {
+          "in": "route",
+          "site": "poll",
+          "count": 1,
+          "includes": [
+            "waiting"
+          ],
+          "shape": []
+        },
+        {
+          "in": "route",
+          "site": "finish",
+          "count": 0
+        },
+        {
+          "in": "gate",
+          "site": "allow",
+          "count": 1,
+          "includes": [
+            "ready"
+          ],
+          "shape": [
+            "not",
+            "and",
+            "ge",
+            "or",
+            "ne"
+          ]
+        }
+      ],
+      "returns": [
+        {
+          "in": "gate",
+          "shapes": [
+            [
+              "lt",
+              "and"
+            ]
+          ]
+        },
+        {
+          "in": "issue",
+          "shapes": [
+            []
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "references/writes",
+    "about": "A write to an attribute path is reported as a dotted name with its routine and line (an assignment, an augmented one, at module level too); a plain name bound, an attribute read or a method called on it is no write.",
+    "requires": "writes",
+    "expect": {
+      "writes": [
+        {
+          "in": "mark",
+          "path": "request.state.user_role",
+          "count": 1
+        },
+        {
+          "in": "mark",
+          "path": "request.state.user",
+          "count": 1
+        },
+        {
+          "in": "mark",
+          "path": "request.state.count",
+          "count": 1
+        },
+        {
+          "in": null,
+          "path": "FLAGS.debug",
+          "count": 1,
+          "needs": "moduleStatements"
+        },
+        {
+          "in": "mark",
+          "path": "name",
+          "absent": true
+        },
+        {
+          "in": "mark",
+          "path": "request.state.read_only",
+          "absent": true
+        },
+        {
+          "in": "mark",
+          "path": "request.state.update",
+          "absent": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "markers/comment-nodes",
+    "about": "Markers are read in the grammar's comment nodes, as the plugin names them (layout.comments): every comment line of the source is one of them, and its markers are found.",
+    "expect": {
+      "commentNodes": true,
+      "markers": [
+        {
+          "id": "intent:head_rule:1",
+          "rule": "module"
+        },
+        {
+          "id": "intent:first_form:1",
+          "rule": "next",
+          "in": "run",
+          "from": "first("
+        }
+      ]
+    }
+  },
+  {
+    "id": "lexing/names",
+    "about": "Names as the language writes them (identifier): every reference text the plugin reports is a dotted name of them and every symbol's name one of them; none written plainly is dropped.",
+    "expect": {
+      "names": true,
+      "symbols": [
+        {
+          "id": "run",
+          "kind": "function"
+        },
+        {
+          "id": "helper_two",
+          "kind": "function"
+        }
+      ],
+      "references": [
+        {
+          "in": "run",
+          "text": "cart_2.items.count",
+          "call": true
+        },
+        {
+          "in": "run",
+          "text": "helper_two",
+          "call": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "lexing/parameters",
+    "about": "A parameter's bare name, its marks read off by parameterMarks (`*rest`, `...rest`), is the name its body reads.",
+    "expect": {
+      "parameters": [
+        {
+          "in": "spread",
+          "reads": [
+            "rest",
+            "first"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lexing/modules",
+    "about": "An import's module splits by moduleSeparators into its parts, and packageOf gives its top.",
+    "expect": {
+      "modules": [
+        {
+          "local": "mail",
+          "parts": [
+            "vendor",
+            "mail"
+          ],
+          "package": "vendor"
+        }
+      ]
+    }
+  },
+  {
+    "id": "lexing/conditions",
+    "about": "A condition's text ends before its body, with none of the language's blockOpeners left.",
+    "requires": "conditions",
+    "expect": {
+      "headers": true,
+      "conditions": [
+        {
+          "in": "run",
+          "site": "proceed",
+          "count": 1,
+          "includes": [
+            "ready"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "values/numbers",
+    "about": "The numbers written in a routine are read as values through the plugin's numberLiteral, in the order written: a whole number and one with a fraction; a digit inside a name is no number.",
+    "requires": "numbers",
+    "expect": {
+      "numbers": [
+        {
+          "in": "limits",
+          "values": [
+            7,
+            200,
+            1.5
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "values/strings",
+    "about": "The string literals written in a routine are found on their lines through stringLiteral.inline and read to their text through stringLiteral.pattern, in the order written, in each form the language writes one (a prefix, a long form).",
+    "requires": "strings",
+    "expect": {
+      "strings": [
+        {
+          "in": "labels",
+          "values": [
+            "plain",
+            "single",
+            "raw",
+            "long"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lexing/access",
+    "about": "A member reached through each of the language's spellings of member access (memberAccess) is reported dotted.",
+    "expect": {
+      "access": true,
+      "references": [
+        {
+          "in": "load",
+          "text": "user.profile.load",
+          "call": true
+        }
+      ]
+    }
+  },
+  {
+    "id": "tests/ids",
+    "test": true,
+    "about": "A test unit's id is its group's id, the plugin's testSeparator and its title; a test file's runner form joins names by testId.",
+    "expect": {
+      "ids": [
+        {
+          "title": "posts entry",
+          "groups": [
+            "ledger"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "refusals/raise",
+    "about": "A raise or throw is a refusal of kind raise, in the routine around it, its text as written: what every lang plugin reports, by @raise or by @refusal.",
+    "needs": [
+      "raise"
+    ],
+    "expect": {
+      "refusals": [
+        {
+          "in": "withdraw",
+          "kinds": [
+            "raise"
+          ],
+          "includes": [
+            "insufficient funds"
+          ]
+        },
+        {
+          "in": "balance",
+          "kinds": []
+        }
+      ]
+    }
+  },
+  {
+    "id": "refusals/kinds",
+    "about": "A refusal the language writes without raising is reported with its kind: an error value returned (value) and a panic or exit (abort), each in its routine; a value returned that is no error is no refusal.",
+    "requires": "refusals",
+    "expect": {
+      "refusals": [
+        {
+          "in": "find",
+          "kinds": [
+            "value"
+          ],
+          "includes": [
+            "not found"
+          ]
+        },
+        {
+          "in": "boot",
+          "kinds": [
+            "abort"
+          ],
+          "includes": [
+            "no config"
+          ]
+        },
+        {
+          "in": "total",
+          "kinds": []
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,150 @@
+[
+  {
+    "id": "templates/pulls",
+    "about": "A template that extends a layout, imports macros two ways, includes a partial by a literal name, and one by a name built at run time.",
+    "on": "template",
+    "expect": {
+      "pulls": [
+        { "name": "layout.html", "at": "layout.html" },
+        { "name": "macros.html", "at": "macros.html" },
+        { "name": "forms.html", "at": "forms.html" },
+        { "name": "partial.html", "at": "partial.html" },
+        { "name": null, "at": "page_name" }
+      ]
+    }
+  },
+  {
+    "id": "templates/requests",
+    "about": "Forms with and without a method, links (literal, with a value as one segment, wholly a value, a value inside a segment, and others that ask nothing of the server: another site, an anchor, a stylesheet), and fetches in an inline script (literal, with a method, with a value as a segment and a query, and starting with a value).",
+    "on": "template",
+    "expect": {
+      "requests": [
+        { "kind": "form", "method": "POST", "parts": ["items"], "at": "action=\"/items\"" },
+        { "kind": "form", "method": "GET", "parts": ["search"], "at": "/search" },
+        { "kind": "link", "method": "GET", "parts": ["items", "new"], "at": "/items/new" },
+        { "kind": "link", "method": "GET", "parts": ["items", null, "edit"], "at": "/edit" },
+        { "kind": "link", "method": "GET", "parts": null, "at": "next_url" },
+        { "kind": "link", "method": "GET", "parts": null, "at": ".txt" },
+        { "kind": "fetch", "method": "GET", "parts": ["api", "items"], "at": "load" },
+        { "kind": "fetch", "method": "POST", "parts": ["api", "items"], "at": "\"POST\"" },
+        { "kind": "fetch", "method": "GET", "parts": ["api", "items", null], "at": "one" },
+        { "kind": "fetch", "method": "GET", "parts": null, "at": "base" }
+      ]
+    }
+  },
+  {
+    "id": "templates/conditions",
+    "about": "Links inside a condition, inside a nested one, in its other branch, and outside every condition: each with the conditions written around it, as written.",
+    "on": "template",
+    "expect": {
+      "requests": [
+        { "kind": "link", "method": "GET", "parts": ["admin"], "at": "/admin\"", "conditions": ["user.is_admin"] },
+        { "kind": "link", "method": "GET", "parts": ["admin", "logs"], "at": "/admin/logs", "conditions": ["user.is_admin", "user.can_read_logs"] },
+        { "kind": "link", "method": "GET", "parts": ["login"], "at": "/login", "conditions": ["user.is_admin"] },
+        { "kind": "link", "method": "GET", "parts": ["home"], "at": "/home", "conditions": [] }
+      ]
+    }
+  },
+  {
+    "id": "templates/named-requests",
+    "about": "Links and a form written by an entry's name with the engine's helper and a literal name, one with a value as the name, and a literal path beside them.",
+    "on": "template",
+    "requires": "names",
+    "expect": {
+      "requests": [
+        { "kind": "link", "method": "GET", "parts": null, "at": "url_for('home')", "name": "home" },
+        { "kind": "form", "method": "POST", "parts": null, "at": "url_for(\"save_item\"", "name": "save_item" },
+        { "kind": "link", "method": "GET", "parts": null, "at": "url_for(page_name)", "name": null },
+        { "kind": "link", "method": "GET", "parts": ["about"], "at": "/about", "name": null }
+      ]
+    }
+  },
+  {
+    "id": "templates/based-requests",
+    "about": "Requests whose address starts with one value: an engine's value then a path with a value as one segment, an engine's value alone in a form, one with a query, a script's template literal value then a path, a quoted literal starting with an engine's value, and none for a value inside a segment, a literal joined to more, or a script's own name.",
+    "on": "template",
+    "requires": "based",
+    "expect": {
+      "requests": [
+        { "kind": "link", "method": "GET", "parts": null, "at": "base_url }}/items/", "based": { "base": "base_url", "parts": ["items", null] } },
+        { "kind": "form", "method": "POST", "parts": null, "at": "action_url", "based": { "base": "action_url", "parts": [] } },
+        { "kind": "link", "method": "GET", "parts": null, "at": "?page=2", "based": { "base": "base_url", "parts": [] } },
+        { "kind": "link", "method": "GET", "parts": null, "at": ".txt", "based": null },
+        { "kind": "fetch", "method": "GET", "parts": null, "at": "apiBase}/items`", "based": { "base": "apiBase", "parts": ["items"] } },
+        { "kind": "fetch", "method": "POST", "parts": null, "at": "api_url }}/items/new", "based": { "base": "api_url", "parts": ["items", "new"] } },
+        { "kind": "fetch", "method": "GET", "parts": null, "at": "+ id", "based": null },
+        { "kind": "fetch", "method": "GET", "parts": null, "at": "fetch(url)", "based": null }
+      ]
+    }
+  },
+  {
+    "id": "host/renders",
+    "about": "Host code that makes the engine's loader on a literal folder, renders a template by a literal name with a path handed to it, and renders one by a name built at run time.",
+    "on": "host",
+    "expect": {
+      "roots": ["web/templates"],
+      "renders": [
+        { "name": "page.html", "at": "page.html", "paths": ["/items"] },
+        { "name": null, "at": "built at run time" }
+      ]
+    }
+  },
+  {
+    "id": "regions/bindings",
+    "about": "A region that prints a value, binds an attribute to one and loops over a list with a name of its own whose member it prints: the three names it uses from outside, each a binding at its line and column; the loop's own name is none. Read whole and placed inside a file after two lines and four spaces.",
+    "on": "region",
+    "requires": "regions",
+    "expect": {
+      "bindings": [
+        { "name": "heading", "kind": "binding", "at": "heading" },
+        { "name": "tone", "kind": "binding", "at": "tone" },
+        { "name": "rows", "kind": "binding", "at": "rows" }
+      ]
+    }
+  },
+  {
+    "id": "regions/events",
+    "about": "A region with two event handlers, one naming a routine and one calling a routine with a literal argument: each an event at its line and column.",
+    "on": "region",
+    "requires": "events",
+    "expect": {
+      "bindings": [
+        { "name": "save", "kind": "event", "at": "save" },
+        { "name": "remove", "kind": "event", "at": "remove" }
+      ]
+    }
+  },
+  {
+    "id": "regions/members",
+    "about": "A region that uses a member of a name (Panel and its Header): the name, with the member it reads.",
+    "on": "region",
+    "requires": "members",
+    "expect": {
+      "bindings": [
+        { "name": "Panel", "kind": "binding", "at": "Panel", "member": "Header" }
+      ]
+    }
+  },
+  {
+    "id": "regions/declarations",
+    "about": "A region that declares a name (total) and uses it on a line that also holds the text Sum: the use, with the place its declaration starts.",
+    "on": "region",
+    "requires": "declarations",
+    "expect": {
+      "bindings": [
+        { "name": "total", "kind": "binding", "at": "Sum:", "declared": "let total" }
+      ]
+    }
+  },
+  {
+    "id": "regions/aliases",
+    "about": "A region that writes a component tag in kebab case (row-card): the name in PascalCase, with its other spelling in camelCase.",
+    "on": "region",
+    "requires": "aliases",
+    "expect": {
+      "bindings": [
+        { "name": "RowCard", "kind": "binding", "at": "row-card", "aliases": ["rowCard"] }
+      ]
+    }
+  }
+]

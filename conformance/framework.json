@@ -1,0 +1,164 @@
+[
+  {
+    "id": "entries/found",
+    "about": "The entries the framework calls by itself, each with a kind of the contract's set and its handler resolved to the named routine.",
+    "requires": ["entries"],
+    "expect": {
+      "entries": [
+        { "handler": "run_alpha" },
+        { "handler": "run_beta" }
+      ]
+    }
+  },
+  {
+    "id": "entries/names",
+    "about": "What the framework calls each entry, as the code writes it or the framework derives it.",
+    "requires": ["entries", "names"],
+    "expect": {
+      "entries": [
+        { "handler": "run_alpha", "name": "alpha" },
+        { "handler": "run_beta", "name": "beta" }
+      ]
+    }
+  },
+  {
+    "id": "entries/guards",
+    "about": "The guards an entry runs first, in the framework's order: one added from another file (a mount) is resolved in that file.",
+    "requires": ["entries", "guards"],
+    "expect": {
+      "entries": [
+        { "handler": "run_guarded", "guards": ["check_login", "check_owner"], "guardsElsewhere": ["check_login"] },
+        { "handler": "run_open", "guards": ["check_login"], "guardsElsewhere": ["check_login"] }
+      ]
+    }
+  },
+  {
+    "id": "entries/checks",
+    "about": "A thing the framework runs first on what the handler takes, with a kind: listed by its kind, apart from the guards.",
+    "requires": ["entries", "guard kinds"],
+    "expect": {
+      "entries": [
+        { "handler": "run_checked", "guards": ["check_login"], "checks": ["check_size"] }
+      ]
+    }
+  },
+  {
+    "id": "http/routes",
+    "about": "Each route's method and path; a path the code builds at run time is <dynamic>.",
+    "requires": ["http"],
+    "expect": {
+      "routes": [
+        { "handler": "list_items", "method": "GET", "path": "/items" },
+        { "handler": "add_item", "method": "POST", "path": "/items" },
+        { "handler": "built_item", "method": "GET", "path": "<dynamic>" }
+      ]
+    }
+  },
+  {
+    "id": "http/prefix",
+    "about": "A route under a mount prefix has the joined path; a prefix written as a name is in braces, with pathPrefix.",
+    "requires": ["http"],
+    "expect": {
+      "routes": [
+        { "handler": "list_users", "method": "GET", "path": "/v1/users" },
+        { "handler": "show_stats", "method": "GET", "rest": "/admin/stats", "prefixAsName": true }
+      ]
+    }
+  },
+  {
+    "id": "http/parameters",
+    "about": "A parameter segment of a route matches any value; a literal segment only itself.",
+    "requires": ["http", "pathParameter"],
+    "expect": {
+      "matches": [
+        { "method": "GET", "path": "/items/42", "handlers": ["get_item"] },
+        { "method": "GET", "path": "/items/abc", "handlers": ["get_item"] },
+        { "method": "GET", "path": "/tags/new", "handlers": ["new_tag"] },
+        { "method": "GET", "path": "/tags/old", "handlers": [] },
+        { "method": "GET", "path": "/items", "handlers": [] }
+      ]
+    }
+  },
+  {
+    "id": "http/requests",
+    "about": "A test's request through a request member reaches the route and its guards; a call of another member with a path does not.",
+    "requires": ["http", "requestMembers"],
+    "expect": {
+      "requests": [
+        { "test": "test_requests_items", "handler": "list_items", "reaches": true },
+        { "test": "test_trims_a_path", "handler": "list_items", "reaches": false }
+      ]
+    }
+  },
+  {
+    "id": "http/order",
+    "about": "Of two routes of one file that match a path, the first declared is the certain link, said with the one it was chosen over.",
+    "requires": ["http", "matchOrder"],
+    "expect": {
+      "matches": [
+        { "method": "GET", "path": "/items/new", "handlers": ["new_item"], "over": ["get_item"] },
+        { "method": "GET", "path": "/items/42", "handlers": ["get_item"] }
+      ]
+    }
+  },
+  {
+    "id": "http/redirects",
+    "about": "A redirect to a literal path reaches its entry; one to a path built at run time is counted, not followed.",
+    "requires": ["http", "redirects"],
+    "expect": {
+      "redirects": [
+        { "in": "go_home", "handler": "show_home" },
+        { "in": "go_anywhere", "built": true }
+      ]
+    }
+  },
+  {
+    "id": "http/redirect-names",
+    "about": "A redirect to an entry by its name, written as a literal, reaches the entry of that name.",
+    "requires": ["http", "redirects", "names"],
+    "expect": {
+      "redirects": [
+        { "in": "go_home_by_name", "handler": "show_home" }
+      ]
+    }
+  },
+  {
+    "id": "http/refusals",
+    "about": "A returned error response is counted as a refusal; one returned through a routine of the project is not.",
+    "requires": ["http", "refusals"],
+    "expect": {
+      "refusals": { "in": ["deny"], "none": ["deny_through_helper", "error_page"] }
+    }
+  },
+  {
+    "id": "http/middleware",
+    "about": "A middleware the framework runs around every request of the application is reported with wraps every.",
+    "requires": ["http"],
+    "expect": {
+      "middleware": [
+        { "handler": "timing", "wraps": "every" }
+      ]
+    }
+  },
+  {
+    "id": "components/format",
+    "about": "A file of the plugin's component format, with no framework named for the source: a code file of the source covered by its PAL mirror, the routine its script defines found, and the event its template writes reaching refs of that routine.",
+    "requires": ["formats"],
+    "expect": {
+      "components": {
+        "symbols": ["bump"],
+        "uses": [{ "symbol": "bump", "kind": "event" }]
+      }
+    }
+  },
+  {
+    "id": "components/references",
+    "about": "A component written in the language itself, with no framework named for the source: the event it writes reaches refs of the routine it names.",
+    "requires": ["readers"],
+    "expect": {
+      "components": {
+        "uses": [{ "symbol": "bump", "kind": "event" }]
+      }
+    }
+  }
+]
