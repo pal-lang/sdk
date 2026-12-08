@@ -1,6 +1,6 @@
 {
   "name": "@pal-lang/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The PAL SDK: every public contract a PAL plugin implements (languages, frameworks, analyzers, template engines and hubs), with a guide per kind and a test kit for language, framework and template-engine plugins.",
   "license": "Apache-2.0",
   "keywords": [
@@ -71,7 +71,7 @@
     "web-tree-sitter": "^0.27.1"
   },
   "peerDependencies": {
-    "@pal-lang/cli": "0.1.0"
+    "@pal-lang/cli": "0.1.1"
   },
   "peerDependenciesMeta": {
     "@pal-lang/cli": {
